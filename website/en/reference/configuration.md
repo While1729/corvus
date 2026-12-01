@@ -21,6 +21,7 @@ services:
 | Variable | Description |
 |---|---|
 | `CORVUS_ADMIN_HOSTS` | Extra names/IPs for the admin console certificate, e.g. `corvus.example.com,203.0.113.10` |
+| `CORVUS_ADMIN_LISTEN` | Address and port of the admin console and API, default `:9443` (every interface). Change the `ports:` mapping in `docker-compose.yml` to match, and note that streams cannot use this port |
 | `CORVUS_DB_URL` | Use PostgreSQL instead of SQLite, e.g. `postgres://corvus:…@db:5432/corvus` |
 | `CORVUS_REDIS_HOST` | Use an external Redis/Valkey for the access queue (several gateways sharing one queue); with `CORVUS_REDIS_PASSWORD`. Default: built-in |
 | `CORVUS_REDIS_PORT` | Port of the built-in access-queue store on 127.0.0.1 (default `6379`). Change it with `network_mode: host` if the host already uses 6379 |
@@ -29,6 +30,8 @@ services:
 | `CORVUS_SETUP_TOKEN` | Choose the one-time [setup token](../getting-started/install.md#3-read-the-setup-token) yourself (at least 12 characters) instead of reading a random one from the logs. Only used while no administrator exists |
 | `CORVUS_UPDATE_CHECK=false` | Don't check for new releases. By default Corvus asks GitHub for the latest release twice a day (nothing about your installation is sent) and shows **Update** with a link to the release notes at the bottom of the console's sidebar |
 | `CORVUS_ADMIN_TLS=false` | Serve the admin console over plain HTTP instead of HTTPS, for a reverse proxy in front of it that handles TLS. Session cookies are then not marked *Secure*: keep port 9443 reachable only from that proxy or a trusted network |
+| `CORVUS_ADMIN_CERT` | PEM certificate chain for the admin console, default `<data>/certs/default/fullchain.pem` — the self-signed certificate Corvus creates at startup. Mount your own chain into the container to replace it. Only used with TLS on, and read once at startup, so restart after the file changes |
+| `CORVUS_ADMIN_KEY` | Private key for `CORVUS_ADMIN_CERT`, default `<data>/certs/default/privkey.pem`. Same conditions: TLS on only, read once at startup |
 | `CORVUS_ADMIN_TRUSTED_PROXIES` | Reverse proxies in front of the admin console whose `X-Forwarded-For` is trusted, e.g. `10.0.0.5,172.30.0.0/16`. Corvus's own proxy hosts need no entry. Only list addresses that nobody else can connect from |
 | `CORVUS_ADMIN_ALLOW_ANY=1` | Recovery switch if you locked yourself out with the admin allowlist |
 | `CORVUS_RESOLVER` | DNS server for forward hosts. Default: Docker's DNS, or the first `nameserver` of `/etc/resolv.conf` with host networking |

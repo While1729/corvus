@@ -20,6 +20,7 @@ services:
 | 변수 | 설명 |
 |---|---|
 | `CORVUS_ADMIN_HOSTS` | 관리 콘솔 인증서에 추가할 이름/IP. 예: `corvus.example.com,203.0.113.10` |
+| `CORVUS_ADMIN_LISTEN` | 관리 콘솔과 API가 열 주소와 포트. 기본값 `:9443`(모든 인터페이스). 바꾸면 `docker-compose.yml`의 `ports:` 매핑도 함께 맞춰야 하고, 스트림은 이 포트를 쓸 수 없습니다 |
 | `CORVUS_DB_URL` | SQLite 대신 PostgreSQL 사용. 예: `postgres://corvus:…@db:5432/corvus` |
 | `CORVUS_REDIS_HOST` | 접속 대기열에 외부 Redis/Valkey 사용(여러 게이트웨이가 대기열 하나를 공유할 때). `CORVUS_REDIS_PASSWORD`와 함께 씁니다. 기본값: 내장 저장소 |
 | `CORVUS_REDIS_PORT` | 127.0.0.1에서 동작하는 내장 접속 대기열 저장소의 포트(기본값 `6379`). `network_mode: host`에서 호스트가 이미 6379를 쓰고 있다면 바꾸세요 |
@@ -28,6 +29,8 @@ services:
 | `CORVUS_SETUP_TOKEN` | 로그에서 무작위 값을 찾는 대신 일회용 [설정 토큰](../getting-started/install.md)을 직접 정합니다(12자 이상). 관리자가 아직 없을 때만 쓰입니다 |
 | `CORVUS_UPDATE_CHECK=false` | 새 릴리스 확인을 끕니다. 기본적으로 Corvus는 하루 두 번 GitHub에 최신 릴리스를 묻고(설치 정보는 보내지 않습니다), 새 버전이 있으면 콘솔 사이드바 아래에 릴리스 노트로 가는 **업데이트** 버튼을 보여 줍니다 |
 | `CORVUS_ADMIN_TLS=false` | 관리 콘솔을 HTTPS 대신 일반 HTTP로 엽니다. 앞단의 리버스 프록시가 TLS를 처리할 때 씁니다. 이때 세션 쿠키에 *Secure* 표시가 붙지 않으므로 9443 포트는 그 프록시나 신뢰하는 네트워크에서만 접근할 수 있게 하세요 |
+| `CORVUS_ADMIN_CERT` | 관리 콘솔에 쓸 PEM 인증서 체인. 기본값은 Corvus가 시작할 때 만드는 자체 서명 인증서 `<data>/certs/default/fullchain.pem`입니다. 다른 인증서를 쓰려면 그 파일을 컨테이너에 마운트하세요. TLS를 켠 경우에만 쓰고 시작할 때 한 번만 읽으므로, 파일을 바꾼 뒤에는 다시 시작해야 합니다 |
+| `CORVUS_ADMIN_KEY` | `CORVUS_ADMIN_CERT`에 대응하는 개인 키. 기본값 `<data>/certs/default/privkey.pem`. 조건은 같습니다. TLS를 켠 경우에만 쓰고 시작할 때 한 번 읽습니다 |
 | `CORVUS_ADMIN_TRUSTED_PROXIES` | 관리 콘솔 앞에 둔 리버스 프록시 중 `X-Forwarded-For`를 믿을 주소. 예: `10.0.0.5,172.30.0.0/16`. Corvus 자체 프록시 호스트는 넣지 않아도 됩니다. 다른 사람이 접속해 올 수 없는 주소만 넣으세요 |
 | `CORVUS_ADMIN_ALLOW_ANY=1` | 관리 콘솔 접근 허용 목록 때문에 접속이 막혔을 때 쓰는 복구 스위치 |
 | `CORVUS_RESOLVER` | 전달 대상 호스트 이름을 조회할 DNS 서버. 기본값: Docker의 DNS, 호스트 네트워크에서는 `/etc/resolv.conf`의 첫 번째 `nameserver` |
